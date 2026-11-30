@@ -11,7 +11,20 @@ Reviewer: Léa-Maude Montpetit
 
 ## Build and run
 
-To do.
+Environment: .NET SDK 10.0.401, Windows.
+
+Followed the solution checks in `docs/integration.md`.
+
+**Run 1: original clone path (local folder path contained spaces and an apostrophe)**
+- `dotnet build HomeServiceBookingPlatform.slnx`: succeeded
+- `dotnet test HomeServiceBookingPlatform.slnx --nologo`: 764 total, 173 passed, 591 failed, 0 skipped
+
+**Run 2: same commit, folder renamed to a path with no spaces or apostrophe**
+- `dotnet test HomeServiceBookingPlatform.slnx --nologo`: 764 total, 764 passed, 0 failed, 0 skipped
+
+The failures in Run 1 were caused by my local folder path, not by their code. No files in their project were changed.
+
+**Live walkthrough:** To do.
 
 ## Confirmed findings
 
