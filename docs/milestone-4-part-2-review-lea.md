@@ -46,9 +46,9 @@ The failures in Run 1 were caused by my local folder path, not by their code. No
 
 ### Finding 1: MVC client cannot start from the documented setup
 
-Area: documented guidance
+Area: secrets (configuration)
 Severity: P3
-Work item: <pending search of their board>
+Work item: https://dev.azure.com/2468641/Home%20Service%20Booking%20Platform/_workitems/edit/66/
 
 Evidence:
 - Command: `dotnet run --project src/HomeServiceBookingPlatform.Client --launch-profile https`
@@ -63,7 +63,7 @@ Impact: A team member or reviewer cloning the branch and following the documente
 
 Area: profile picture
 Severity: P1
-Work item: <pending search of their board>
+Work item: https://dev.azure.com/2468641/Home%20Service%20Booking%20Platform/_workitems/edit/67/
 
 Evidence:
 - `src/User.Api/Controllers/UserController.cs` has only `GetAll`, `GetById` (both `[AllowAnonymous]`), `Create` and `Update` (both `UsersManage` policy). There is no picture route and no route for the signed-in user's own profile.
@@ -80,7 +80,7 @@ Impact: Users cannot upload, view or replace a profile picture, and no picture f
 
 Area: authorization
 Severity: P2
-Work item: <pending search of their board>
+Work item: https://dev.azure.com/2468641/Home%20Service%20Booking%20Platform/_workitems/edit/68/
 
 Evidence:
 - `src/User.Api/Controllers/UserController.cs`: `GetAll` (`GET /users`) and `GetById` (`GET /users/{id}`) are `[AllowAnonymous]` and return `UserResponse`, which includes `email`.
@@ -88,7 +88,11 @@ Evidence:
 - Live: while signed out, the Users list and the user detail page show every user's email (see the Users list and user detail screenshots above).
 - `docs/security.md:56` and `docs/contracts.md:21` document this as an intentional classroom directory decision.
 
-Impact: Any caller, without signing in, can list all users and read each user's email by changing the id in `GET /users/{id}`. This conflicts with the Milestone 4 authorization requirement that a caller cannot read another user's data by changing an id. The seeded data uses `example.test` addresses, but once real accounts are added, every user's email becomes public. The documented decision records the exposure but does not remove it.
+Impact: Any caller, without signing in, can list all users and read each user's email by changing the id in the API (`GET /users/{id}`) or the web page (`/User/Details/{id}`). This conflicts with the Milestone 4 authorization requirement that a caller cannot read another user's data by changing an id. The seeded data uses `example.test` addresses, but once real accounts are added, every user's email becomes public. The documented decision records the exposure but does not remove it.
+
+## Existing work items searched
+
+Searched the reviewed team's Boards for picture, profile, email, client and authority before filing. No open work item covered these three findings, so new items #66, #67 and #68 were created.
 
 ## Considered and rejected
 
@@ -97,8 +101,15 @@ Impact: Any caller, without signing in, can list all users and read each user's 
 
 ## Skill and agent updates
 
-To do.
+- **Finding 1 (client cannot start from documented setup):** added a startup check to `.github/skills/validate/SKILL.md`: before finishing, confirm a fresh clone starts using only the documented steps, with every required non-secret setting committed or documented.
+- **Finding 2 (profile picture not implemented):** added a requirement-coverage rule to `.github/agents/code-review.agent.md`: report any milestone requirement with no implementation or automated test, even when docs mark it as pending.
+- **Finding 3 (anonymous email exposure):** added a rule to `.github/agents/api-services.agent.md`: anonymous endpoints must not return personal data such as email unless the requirement explicitly allows it.
+
+Each change is one focused addition, kept general. No changes were made to the reviewed team's skills or agents. Recommended updates for their guidance:
+- #66: add a step to their validation skill to confirm a fresh clone starts by following only the documented steps.
+- #67: add a rule to their review agent to report any milestone requirement with no implementation or automated test.
+- #68: add a rule to their API agent that anonymous routes must not return personal data such as email.
 
 ## Confirmed by
 
-To do.
+- Léa-Maude Montpetit (reviewer): confirmed each finding in the code, docs and running application, as recorded above.

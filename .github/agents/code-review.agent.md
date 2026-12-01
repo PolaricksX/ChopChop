@@ -21,6 +21,9 @@ Review implementation.
 ## Review checklist
 
 - Verify one-way Domain/Data/Api dependencies and API DTO boundaries.
+- Compare each milestone requirement and work-item acceptance criterion with
+  the code and tests. Report any required behavior that has no implementation
+  or no automated test, even when the docs mark it as pending.
 - Check JWT issuer/audience/signature/expiry validation, least-privilege scope
   policies, ownership, idempotency, and explicit public routes.
 - Check AI prompt/output bounds, strict output validation, provider failure
