@@ -59,16 +59,24 @@ $env:ConnectionStrings__Cookbook = $connection
 dotnet ef database update --project src\Cookbook.Data --startup-project src\Cookbook.Api --context CookbookDbContext
 ```
 
-These services own the `ai_recipe`, `interactive_review`, `recipe_management`,
-and `cookbook` schemas respectively. Do not modify another service's tables.
-Start each API in a separate terminal, for example:
+Each service owns its DbContext, migrations, and tables. Do not modify another
+service's tables. Every API can be started independently from the repository
+root in its own terminal:
 
 ```powershell
-dotnet run --project src\AiRecipeGeneration.Api --launch-profile AiRecipeGeneration.Api
-dotnet run --project src\InteractiveReview.Api --launch-profile InteractiveReview.Api
-dotnet run --project src\RecipeManagement.Api --launch-profile RecipeManagement.Api
-dotnet run --project src\Cookbook.Api --launch-profile Cookbook.Api
+dotnet run --project src\UserService.Api
+dotnet run --project src\MealPlanner.Api
+dotnet run --project src\RecipeManagement.Api
+dotnet run --project src\Cookbook.Api
+dotnet run --project src\Pantry.Api
+dotnet run --project src\Equipment.Api
+dotnet run --project src\AiRecipeGeneration.Api
+dotnet run --project src\InteractiveReview.Api
 ```
+
+Configure each API's own connection string, authentication settings, and
+optional service dependencies before starting it. All service hosts expose
+their public health endpoint at `/health`.
 
 In another terminal, copy `src\ChopChop.Client\.env.example` to `.env.local`
 if needed, then run `npm ci` and `npm run dev` from `src\ChopChop.Client`.
