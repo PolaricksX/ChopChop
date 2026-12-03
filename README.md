@@ -36,12 +36,15 @@
 - `docs/` — documentation assets for milestone evidence and service contracts:
   - `KitchenHelperMultiDB_Update.drawio`
   - `Services Diagram.png`
+  - [service project structure](docs/service-project-structure.md)
   - `reflection.md`
   - `user-service.md` — User Service contract, configuration and limitations
   - `meal-planner.md` — Meal Planner contract, configuration, eventing and limitations
 - `src/` — `UserService.*`, `MealPlanner.*`, `AiRecipeGeneration.*`,
-  `InteractiveReview.*`, and `RecipeManagement.*` services, plus
-  `ChopChop.Shared` and the unified `ChopChop.Client` React app
+  `InteractiveReview.*`, `RecipeManagement.*`, `Cookbook.*`, `Pantry.*`, and
+  `Equipment.*` services, plus `ChopChop.Shared` and the unified
+  `ChopChop.Client` React app. `Pantry.Client` remains as a compatibility
+  frontend for the Pantry API.
 - `tests/` — unit and integration tests for each service
 - `compose.yaml` — local SQL Server and RabbitMQ dependencies; set required credentials through environment variables
 - `Solution.sln` — build with `dotnet build`, test with `dotnet test`

@@ -1,10 +1,10 @@
+using System.Text.Json.Serialization;
 using ChopChop.Shared;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
-using System.Text.Json.Serialization;
 using Pantry.Api.Contracts;
 using Pantry.Api.Infrastructure;
 using Pantry.Api.Services;
