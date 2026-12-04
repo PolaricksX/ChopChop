@@ -10,6 +10,7 @@ using Microsoft.Extensions.Options;
 using Serilog;
 
 var builder = WebApplication.CreateBuilder(args);
+builder.AddServiceDefaults();
 
 builder.Host.UseSerilog((_, configuration) => configuration.WriteTo.Console());
 builder.Services.AddHttpContextAccessor();
@@ -50,6 +51,7 @@ builder.Services.AddHealthChecks().AddCheck<CookbookDatabaseHealthCheck>("cookbo
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
+app.MapDefaultEndpoints(mapHealthCheck: false);
 app.UseExceptionHandler();
 app.UseMiddleware<CorrelationIdMiddleware>();
 app.UseCors("cookbook-client");

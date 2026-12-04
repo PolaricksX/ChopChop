@@ -23,6 +23,7 @@
     <ProjectReference Include="..\Pantry.Domain\Pantry.Domain.csproj" />
     <ProjectReference Include="..\Pantry.Data\Pantry.Data.csproj" />
     <ProjectReference Include="..\ChopChop.Shared\ChopChop.Shared.csproj" />
+    <ProjectReference Include="..\ServiceDefaults\ServiceDefaults.csproj" />
   </ItemGroup>
 
 </Project>
