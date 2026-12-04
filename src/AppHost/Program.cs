@@ -9,38 +9,65 @@ var rabbitMq = builder.AddRabbitMQ("rabbitmq")
     .WithDataVolume("chopchop-rabbitmq-data");
 
 var recipesApi = builder.AddDotnetProject("recipes", "../RecipeManagement.Api/RecipeManagement.Api.csproj")
+    .WithEnvironment("ASPNETCORE_ENVIRONMENT", "Development")
+    .WaitFor(sql)
     .WithReference(chopChopDatabase, "ChopChop")
     .WithExternalHttpEndpoints();
 
 var cookbookApi = builder.AddDotnetProject("cookbook", "../Cookbook.Api/Cookbook.Api.csproj")
+    .WithEnvironment("ASPNETCORE_ENVIRONMENT", "Development")
+    .WaitFor(sql)
     .WithReference(chopChopDatabase, "ChopChop")
     .WithExternalHttpEndpoints();
 
 var usersApi = builder.AddDotnetProject("users", "../UserService.Api/UserService.Api.csproj")
+    .WithEnvironment("ASPNETCORE_ENVIRONMENT", "Development")
+    .WaitFor(sql)
     .WithReference(chopChopDatabase, "ChopChop")
     .WithExternalHttpEndpoints();
 
 var equipmentApi = builder.AddDotnetProject("equipment", "../Equipment.Api/Equipment.Api.csproj")
+    .WithEnvironment("ASPNETCORE_ENVIRONMENT", "Development")
+    .WaitFor(sql)
+    .WaitFor(rabbitMq)
     .WithReference(chopChopDatabase, "Equipment")
     .WithEnvironment("Messaging__ConnectionString", rabbitMq.Resource.ConnectionStringExpression)
     .WithExternalHttpEndpoints();
 
 var aiApi = builder.AddDotnetProject("ai", "../AiRecipeGeneration.Api/AiRecipeGeneration.Api.csproj")
+    .WithEnvironment("ASPNETCORE_ENVIRONMENT", "Development")
+    .WaitFor(sql)
+    .WaitFor(rabbitMq)
     .WithReference(chopChopDatabase, "ChopChop")
     .WithEnvironment("Messaging__ConnectionString", rabbitMq.Resource.ConnectionStringExpression)
     .WithExternalHttpEndpoints();
 
 var reviewsApi = builder.AddDotnetProject("reviews", "../InteractiveReview.Api/InteractiveReview.Api.csproj")
+    .WithEnvironment("ASPNETCORE_ENVIRONMENT", "Development")
+    .WaitFor(sql)
+    .WaitFor(rabbitMq)
     .WithReference(chopChopDatabase, "ChopChop")
     .WithEnvironment("Messaging__ConnectionString", rabbitMq.Resource.ConnectionStringExpression)
     .WithExternalHttpEndpoints();
 
 var mealPlannerApi = builder.AddDotnetProject("meal-planner", "../MealPlanner.Api/MealPlanner.Api.csproj")
+    .WithEnvironment("ASPNETCORE_ENVIRONMENT", "Development")
+    .WithEnvironment("Auth__Authority", "http://localhost:8080/realms/chopchop")
+    .WithEnvironment("Auth__RequireHttpsMetadata", "false")
+    .WithEnvironment("Auth__Audience", "https://api.chopchop.local/meal-planner")
+    .WaitFor(sql)
+    .WaitFor(rabbitMq)
     .WithReference(chopChopDatabase, "ChopChop")
     .WithEnvironment("RabbitMq__Uri", rabbitMq.Resource.ConnectionStringExpression)
     .WithExternalHttpEndpoints();
 
 var pantryApi = builder.AddDotnetProject("pantry", "../Pantry.Api/Pantry.Api.csproj")
+    .WithEnvironment("ASPNETCORE_ENVIRONMENT", "Development")
+    .WithEnvironment("Auth__Authority", "http://localhost:8080/realms/chopchop")
+    .WithEnvironment("Auth__RequireHttpsMetadata", "false")
+    .WithEnvironment("Auth__Audience", "pantry-api")
+    .WaitFor(sql)
+    .WaitFor(rabbitMq)
     .WithReference(chopChopDatabase, "Pantry")
     .WithEnvironment("Messaging__ConnectionString", rabbitMq.Resource.ConnectionStringExpression)
     .WithExternalHttpEndpoints();
