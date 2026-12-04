@@ -35,6 +35,8 @@ NuGet latest stable versions discovered during research:
 - `Aspire.Hosting.AppHost`: **17.0.1**
 - `Aspire.Hosting.Dotnet`: **17.0.1**
 - `Aspire.Hosting.JavaScript`: **17.0.1** (needed for official Vite integration)
+- `Aspire.Hosting.SqlServer`: **17.0.1**
+- `Aspire.Hosting.RabbitMQ`: **17.0.1**
 
 Official JavaScript hosting integration method for this package line:
 
@@ -57,6 +59,8 @@ CLI note: `aspire` command is not currently installed in this environment, so pa
     - `Aspire.Hosting.AppHost` (17.0.1)
     - `Aspire.Hosting.Dotnet` (17.0.1)
     - `Aspire.Hosting.JavaScript` (17.0.1)
+    - `Aspire.Hosting.SqlServer` (17.0.1)
+    - `Aspire.Hosting.RabbitMQ` (17.0.1)
 - `Solution.sln`
   - Add `src/AppHost/AppHost.csproj`
 - `docs/local-development.md`
