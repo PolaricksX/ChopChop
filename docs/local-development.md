@@ -106,6 +106,26 @@ For running services individually with the separate manual Compose stack, see
 AppHost is an alternative local orchestration path for the full stack. Stop the
 launcher and any running `docker compose` stack first to avoid port conflicts.
 
+Requirements: Docker Desktop running, and the Aspire CLI installed once with
+`irm https://aspire.dev/install.ps1 | iex` (then reopen the terminal and check
+`aspire --version`).
+
+Before first AppHost run, set the Auth0 domain parameter once (domain only, no
+`https://`), or provide it in the dashboard banner for unresolved parameters:
+
+```powershell
+dotnet user-secrets set "Parameters:auth0-domain" "<auth0-domain>" --project src/AppHost
+```
+
+The AppHost configures all 8 APIs with Auth0 settings: `Auth__Authority` from
+the `auth0-domain` parameter, `Auth__RequireHttpsMetadata=true`, and each API's
+own `Auth__Audience` (`ai-recipe-generation`, `interactive-review`,
+`recipe-management`, `cookbook`, `meal-planner`, `pantry`, `equipment`, and
+`user-service` under `https://api.chopchop.local/...`).
+
+`src/ChopChop.Client/.env.local` must contain the Auth0 client values and API
+audiences used by the browser app. Never commit `.env.local`.
+
 From the repository root:
 
 ```powershell
@@ -162,6 +182,5 @@ proxy keeps the service ports while AppHost is active. Example:
 dotnet run --project src/RecipeManagement.Api
 ```
 
-Known limitation: `meal-planner` and `pantry` currently rely on Development
-Auth environment values injected by AppHost for local orchestration because
-those repo defaults do not provide full local Auth settings.
+AppHost now injects Auth0 settings for all 8 APIs, including `meal-planner` and
+`pantry`, from the shared `auth0-domain` parameter and per-API audiences.
