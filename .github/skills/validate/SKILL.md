@@ -15,4 +15,8 @@ framework JWT bearer handler with test signing credentials. Never claim a
 skipped integration or unavailable provider test passed. Fix changes caused by
 the current work and rerun the failing focused check.
 
+Confirm a fresh clone can start by following only the documented steps. Every
+required setting must either be committed (when it is not a secret) or have a
+documented setup command; report any setting the app needs that is in neither.
+
 Report PASS/FAIL/SKIPPED for each check with the command and relevant output.

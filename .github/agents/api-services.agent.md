@@ -26,6 +26,9 @@ Interactive Review.
 - Use the framework JWT bearer handler with authority/audience validation,
   authenticated fallback policy, explicit anonymous health endpoint, named
   least-privilege scope policies, and `ICurrentUser` ownership.
+- Any route made anonymous on purpose must return only public fields; never
+  return personal data such as email addresses unless the requirement
+  explicitly allows it.
 - Require idempotency keys for POST creation/generation and enforce request,
   output, pagination, rate, and upload limits.
 - AI generation returns `202` with an owner-scoped poll URL; provider output is
