@@ -1,4 +1,5 @@
 var builder = DistributedApplication.CreateBuilder(args);
+var acaEnvironment = builder.AddAzureContainerAppEnvironment("aca-env");
 var auth0Domain = builder.AddParameter("auth0-domain", secret: true);
 var auth0Authority = Aspire.Hosting.ApplicationModel.ReferenceExpression.Create($"https://{auth0Domain.Resource}/");
 
@@ -17,6 +18,7 @@ var recipesApi = builder.AddDotnetProject("recipes", "../RecipeManagement.Api/Re
     .WithEnvironment("Auth__Audience", "https://api.chopchop.local/recipe-management")
     .WaitFor(sql)
     .WithReference(chopChopDatabase, "ChopChop")
+    .WithComputeEnvironment(acaEnvironment)
     .WithExternalHttpEndpoints();
 
 var cookbookApi = builder.AddDotnetProject("cookbook", "../Cookbook.Api/Cookbook.Api.csproj")
@@ -26,6 +28,7 @@ var cookbookApi = builder.AddDotnetProject("cookbook", "../Cookbook.Api/Cookbook
     .WithEnvironment("Auth__Audience", "https://api.chopchop.local/cookbook")
     .WaitFor(sql)
     .WithReference(chopChopDatabase, "ChopChop")
+    .WithComputeEnvironment(acaEnvironment)
     .WithExternalHttpEndpoints();
 
 var usersApi = builder.AddDotnetProject("users", "../UserService.Api/UserService.Api.csproj")
@@ -35,6 +38,7 @@ var usersApi = builder.AddDotnetProject("users", "../UserService.Api/UserService
     .WithEnvironment("Auth__Audience", "https://api.chopchop.local/user-service")
     .WaitFor(sql)
     .WithReference(chopChopDatabase, "ChopChop")
+    .WithComputeEnvironment(acaEnvironment)
     .WithExternalHttpEndpoints();
 
 var equipmentApi = builder.AddDotnetProject("equipment", "../Equipment.Api/Equipment.Api.csproj")
@@ -46,6 +50,7 @@ var equipmentApi = builder.AddDotnetProject("equipment", "../Equipment.Api/Equip
     .WaitFor(rabbitMq)
     .WithReference(chopChopDatabase, "Equipment")
     .WithEnvironment("Messaging__ConnectionString", rabbitMq.Resource.ConnectionStringExpression)
+    .WithComputeEnvironment(acaEnvironment)
     .WithExternalHttpEndpoints();
 
 var aiApi = builder.AddDotnetProject("ai", "../AiRecipeGeneration.Api/AiRecipeGeneration.Api.csproj")
@@ -57,6 +62,7 @@ var aiApi = builder.AddDotnetProject("ai", "../AiRecipeGeneration.Api/AiRecipeGe
     .WaitFor(rabbitMq)
     .WithReference(chopChopDatabase, "ChopChop")
     .WithEnvironment("Messaging__ConnectionString", rabbitMq.Resource.ConnectionStringExpression)
+    .WithComputeEnvironment(acaEnvironment)
     .WithExternalHttpEndpoints();
 
 var reviewsApi = builder.AddDotnetProject("reviews", "../InteractiveReview.Api/InteractiveReview.Api.csproj")
@@ -68,6 +74,7 @@ var reviewsApi = builder.AddDotnetProject("reviews", "../InteractiveReview.Api/I
     .WaitFor(rabbitMq)
     .WithReference(chopChopDatabase, "ChopChop")
     .WithEnvironment("Messaging__ConnectionString", rabbitMq.Resource.ConnectionStringExpression)
+    .WithComputeEnvironment(acaEnvironment)
     .WithExternalHttpEndpoints();
 
 var mealPlannerApi = builder.AddDotnetProject("meal-planner", "../MealPlanner.Api/MealPlanner.Api.csproj")
@@ -79,6 +86,7 @@ var mealPlannerApi = builder.AddDotnetProject("meal-planner", "../MealPlanner.Ap
     .WaitFor(rabbitMq)
     .WithReference(chopChopDatabase, "ChopChop")
     .WithEnvironment("RabbitMq__Uri", rabbitMq.Resource.ConnectionStringExpression)
+    .WithComputeEnvironment(acaEnvironment)
     .WithExternalHttpEndpoints();
 
 var pantryApi = builder.AddDotnetProject("pantry", "../Pantry.Api/Pantry.Api.csproj")
@@ -90,6 +98,7 @@ var pantryApi = builder.AddDotnetProject("pantry", "../Pantry.Api/Pantry.Api.csp
     .WaitFor(rabbitMq)
     .WithReference(chopChopDatabase, "Pantry")
     .WithEnvironment("Messaging__ConnectionString", rabbitMq.Resource.ConnectionStringExpression)
+    .WithComputeEnvironment(acaEnvironment)
     .WithExternalHttpEndpoints();
 
 builder.AddViteApp("client", "../ChopChop.Client")
@@ -101,7 +110,12 @@ builder.AddViteApp("client", "../ChopChop.Client")
     .WithEnvironment("VITE_INTERACTIVE_REVIEW_API_URL", reviewsApi.GetEndpoint("http"))
     .WithEnvironment("VITE_MEAL_PLANNER_API_URL", mealPlannerApi.GetEndpoint("http"))
     .WithEnvironment("VITE_PANTRY_API_URL", pantryApi.GetEndpoint("http"))
-    .WithHttpEndpoint(port: 5173, targetPort: 5173, isProxied: false)
-    .WithExternalHttpEndpoints();
+    .WithComputeEnvironment(acaEnvironment)
+    .WithHttpEndpoint(
+        port: builder.ExecutionContext.IsPublishMode ? null : 5173,
+        targetPort: builder.ExecutionContext.IsPublishMode ? 8080 : 5173,
+        isProxied: false)
+    .WithExternalHttpEndpoints()
+    .PublishAsDockerFile();
 
 builder.Build().Run();

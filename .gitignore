@@ -433,3 +433,4 @@ FodyWeavers.xsd
 # Pantry Client
 Solution/src/Pantry.Client/node_modules/
 Solution/src/Pantry.Client/dist/
+.azure

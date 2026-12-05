@@ -184,3 +184,60 @@ dotnet run --project src/RecipeManagement.Api
 
 AppHost now injects Auth0 settings for all 8 APIs, including `meal-planner` and
 `pantry`, from the shared `auth0-domain` parameter and per-API audiences.
+
+## Azure deployment with Azure Developer CLI (azd)
+
+This repo is initialized for `azd` deployment from the existing AppHost (`azure.yaml` points to `src/AppHost/AppHost.csproj`).
+
+Use a disposable environment and deploy with:
+
+```powershell
+azd auth login
+azd env set AZURE_AUTH0_CLIENT_ID "<Auth0 SPA client ID>"
+azd up
+```
+
+For this project, prefer `azd up` because it is already initialized from the AppHost and keeps provisioning + deploy in one repeatable command for team demos.
+
+Use the client ID from the Auth0 single-page application, not its client
+secret. The deployed `client` Container App serves the website and receives
+its public Auth0 and API settings at runtime. After deployment, add the
+client's HTTPS URL with a trailing `/` to the Auth0 application's Allowed
+Callback URLs and Allowed Logout URLs, and add its origin without the trailing
+slash to Allowed Web Origins. The API containers allow this client origin.
+These settings are public browser configuration; do not put secrets in them.
+Check the `client` endpoint printed by `azd up` or its Application URL in the
+Azure portal. The SQL database also needs the service migrations applied
+before database-backed features can work; deployment alone does not apply them.
+The users service stores profile pictures in a dedicated Azure Files share.
+The share persists across container restarts and incurs Azure storage charges.
+
+The generated Container Apps environment uses Workload Profiles mode with a
+Consumption profile. Express mode does not support the Aspire dashboard or
+the Azure Files mounts used by SQL Server and RabbitMQ. If an earlier
+deployment created an Express environment, create a new azd environment and
+rerun `azd up`; do not assume the existing environment can be converted:
+
+```powershell
+azd env new <new-environment-name>
+azd env set AZURE_AUTH0_CLIENT_ID "<Auth0 SPA client ID>"
+azd up
+```
+
+Select the desired subscription and location and re-enter any required
+parameters when prompted. This creates a separate resource group; the failed
+environment and its resources are not removed automatically and may incur
+charges. Review them before any cleanup. Regenerating the infrastructure
+may overwrite the explicit environment mode in
+`infra/aca-env/aca-env.module.bicep` and the per-service deployment modules in
+`src/AppHost/infra/`, including the client origin and SQL ingress settings.
+
+Secrets must not be committed. Keep local secrets in user secrets/environment variables and set Azure-side values using Container App secrets, environment parameters, or Key Vault references.
+
+After the demo, tear down resources:
+
+```powershell
+azd down --purge
+```
+
+Alternative cleanup is deleting the resource group in Azure Portal/CLI.
