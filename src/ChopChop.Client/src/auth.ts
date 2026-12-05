@@ -1,3 +1,5 @@
+import { clientSetting } from './runtimeConfig'
+
 export type TokenOptions = {
   authorizationParams: { audience: string; scope: string }
   cacheMode?: 'off'
@@ -61,35 +63,35 @@ export async function getApiAccessToken(
 ): Promise<string> {
   const apiAuth: Record<ApiName, { audience: string | undefined; permissions: ApiPermission[] }> = {
     ai: {
-      audience: import.meta.env.VITE_AUTH0_AI_RECIPE_AUDIENCE,
+      audience: clientSetting('VITE_AUTH0_AI_RECIPE_AUDIENCE', import.meta.env.VITE_AUTH0_AI_RECIPE_AUDIENCE),
       permissions: ['recipe-generations.create', 'recipe-generations.read', 'recipe-generations.confirm'],
     },
     review: {
-      audience: import.meta.env.VITE_AUTH0_INTERACTIVE_REVIEW_AUDIENCE,
+      audience: clientSetting('VITE_AUTH0_INTERACTIVE_REVIEW_AUDIENCE', import.meta.env.VITE_AUTH0_INTERACTIVE_REVIEW_AUDIENCE),
       permissions: ['reviews.create', 'reviews.read', 'reviews.write', 'reviews.moderate'],
     },
     recipes: {
-      audience: import.meta.env.VITE_AUTH0_RECIPE_MANAGEMENT_AUDIENCE,
+      audience: clientSetting('VITE_AUTH0_RECIPE_MANAGEMENT_AUDIENCE', import.meta.env.VITE_AUTH0_RECIPE_MANAGEMENT_AUDIENCE),
       permissions: ['recipes.read', 'recipes.write', 'recipes.publish'],
     },
     cookbook: {
-      audience: import.meta.env.VITE_AUTH0_COOKBOOK_AUDIENCE,
+      audience: clientSetting('VITE_AUTH0_COOKBOOK_AUDIENCE', import.meta.env.VITE_AUTH0_COOKBOOK_AUDIENCE),
       permissions: ['cookbook.read', 'cookbook.write'],
     },
     mealPlanner: {
-      audience: import.meta.env.VITE_AUTH0_MEAL_PLANNER_AUDIENCE,
+      audience: clientSetting('VITE_AUTH0_MEAL_PLANNER_AUDIENCE', import.meta.env.VITE_AUTH0_MEAL_PLANNER_AUDIENCE),
       permissions: ['mealplans.read', 'mealplans.write'],
     },
     pantry: {
-      audience: import.meta.env.VITE_AUTH0_PANTRY_AUDIENCE,
+      audience: clientSetting('VITE_AUTH0_PANTRY_AUDIENCE', import.meta.env.VITE_AUTH0_PANTRY_AUDIENCE),
       permissions: ['pantry.read', 'pantry.write'],
     },
     equipment: {
-      audience: import.meta.env.VITE_AUTH0_EQUIPMENT_AUDIENCE,
+      audience: clientSetting('VITE_AUTH0_EQUIPMENT_AUDIENCE', import.meta.env.VITE_AUTH0_EQUIPMENT_AUDIENCE),
       permissions: ['equipment.read', 'equipment.write'],
     },
     user: {
-      audience: import.meta.env.VITE_AUTH0_USER_SERVICE_AUDIENCE,
+      audience: clientSetting('VITE_AUTH0_USER_SERVICE_AUDIENCE', import.meta.env.VITE_AUTH0_USER_SERVICE_AUDIENCE),
       permissions: ['users.read', 'users.write'],
     },
   }
