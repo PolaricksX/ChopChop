@@ -163,6 +163,17 @@ public sealed class AuthenticationTests
     }
 
     [Fact]
+    public async Task Alive_endpoint_is_anonymous_and_does_not_require_the_database()
+    {
+        using var factory = new ApiFactory();
+        using var client = factory.CreateClient();
+
+        using var response = await client.GetAsync("/alive");
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+    }
+
+    [Fact]
     public async Task Cors_AllowsOnlyTheConfiguredBrowserOrigin()
     {
         using var factory = new ApiFactory();

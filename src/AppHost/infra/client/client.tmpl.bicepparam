@@ -1,0 +1,10 @@
+using './client-containerapp.module.bicep'
+
+param aca_env_outputs_azure_container_apps_environment_default_domain = '{{ .Env.ACA_ENV_AZURE_CONTAINER_APPS_ENVIRONMENT_DEFAULT_DOMAIN }}'
+param aca_env_outputs_azure_container_apps_environment_id = '{{ .Env.ACA_ENV_AZURE_CONTAINER_APPS_ENVIRONMENT_ID }}'
+param aca_env_outputs_azure_container_registry_endpoint = '{{ .Env.ACA_ENV_AZURE_CONTAINER_REGISTRY_ENDPOINT }}'
+param aca_env_outputs_azure_container_registry_managed_identity_id = '{{ .Env.ACA_ENV_AZURE_CONTAINER_REGISTRY_MANAGED_IDENTITY_ID }}'
+param auth0_domain_value = '{{ securedParameter "auth0_domain" }}'
+param client_auth0_client_id = '{{ .Env.AZURE_AUTH0_CLIENT_ID }}'
+param client_containerimage = '{{ .Image }}'
+param client_containerport = '{{ targetPortOrDefault 8080 }}'
