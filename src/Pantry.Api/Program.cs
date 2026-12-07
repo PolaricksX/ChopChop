@@ -12,6 +12,7 @@ using Pantry.Data.Context;
 using Pantry.Data.Repositories;
 
 var builder = WebApplication.CreateBuilder(args);
+builder.AddServiceDefaults();
 var connection = builder.Configuration.GetConnectionString("Pantry")
     ?? "Server=localhost;Database=Pantry;Trusted_Connection=True;TrustServerCertificate=True";
 
@@ -89,6 +90,7 @@ builder.Services.AddRateLimiter(options =>
 });
 
 var app = builder.Build();
+app.MapDefaultEndpoints(mapHealthCheck: false);
 app.UseExceptionHandler(error => error.Run(async context =>
 {
     var id = context.TraceIdentifier;
