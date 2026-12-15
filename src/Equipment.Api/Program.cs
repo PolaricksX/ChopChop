@@ -15,6 +15,7 @@ using Microsoft.Extensions.Options;
 using Serilog;
 
 var builder = WebApplication.CreateBuilder(args);
+builder.AddServiceDefaults();
 
 builder.Host.UseSerilog((context, services, configuration) => configuration
     .ReadFrom.Configuration(context.Configuration)
@@ -102,6 +103,7 @@ builder.Services.AddRateLimiter(options =>
 });
 
 var app = builder.Build();
+app.MapDefaultEndpoints(mapHealthCheck: false);
 
 app.UseMiddleware<CorrelationIdMiddleware>();
 app.UseSerilogRequestLogging(options =>

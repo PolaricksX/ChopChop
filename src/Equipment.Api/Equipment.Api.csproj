@@ -8,6 +8,7 @@
     <ProjectReference Include="..\ChopChop.Shared\ChopChop.Shared.csproj" />
     <ProjectReference Include="..\Equipment.Data\Equipment.Data.csproj" />
     <ProjectReference Include="..\Equipment.Domain\Equipment.Domain.csproj" />
+    <ProjectReference Include="..\ServiceDefaults\ServiceDefaults.csproj" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" />

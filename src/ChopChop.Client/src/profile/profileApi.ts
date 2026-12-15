@@ -1,4 +1,5 @@
 import { getApiAccessToken } from '../auth'
+import { clientSetting } from '../runtimeConfig'
 
 export interface UserProfile {
   id: string
@@ -23,7 +24,7 @@ export class ProfileApiError extends Error {
   }
 }
 
-const baseUrl = import.meta.env.VITE_USER_SERVICE_API_URL ?? 'http://localhost:5199'
+const baseUrl = clientSetting('VITE_USER_SERVICE_API_URL', import.meta.env.VITE_USER_SERVICE_API_URL) ?? 'http://localhost:5199'
 
 type ProfilePermission = 'users.read' | 'users.write'
 

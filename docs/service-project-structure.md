@@ -9,6 +9,10 @@ projects, contexts, or repositories.
 The React application calls service APIs over HTTP. Each Data project owns its
 DbContext, migrations, and tables in the shared SQL Server database.
 
+Each API references `ServiceDefaults` for OpenTelemetry, service discovery, and
+the development-only `/alive` endpoint. Existing service-owned `/health`
+mappings are retained and are not overridden by ServiceDefaults.
+
 ```mermaid
 flowchart LR
     Client["React SPA<br/>src/ChopChop.Client"]

@@ -1,3 +1,4 @@
+import { clientSetting } from '../runtimeConfig'
 import type {
   MealDraft,
   MealEntry,
@@ -63,7 +64,7 @@ export type MealPlannerAccessTokenProvider = (
   forceRefresh?: boolean,
 ) => Promise<string>
 
-const apiRoot = `${(import.meta.env.VITE_MEAL_PLANNER_API_URL || 'http://localhost:5033').replace(/\/+$/, '')}/api/v1/meal-plans`
+const apiRoot = `${(clientSetting('VITE_MEAL_PLANNER_API_URL', import.meta.env.VITE_MEAL_PLANNER_API_URL) || 'http://localhost:5033').replace(/\/+$/, '')}/api/v1/meal-plans`
 
 async function send(
   path: string,

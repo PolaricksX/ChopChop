@@ -6,6 +6,7 @@
     <ProjectReference Include="..\AiRecipeGeneration.Data\AiRecipeGeneration.Data.csproj" />
     <ProjectReference Include="..\AiRecipeGeneration.Domain\AiRecipeGeneration.Domain.csproj" />
     <ProjectReference Include="..\ChopChop.Shared\ChopChop.Shared.csproj" />
+    <ProjectReference Include="..\ServiceDefaults\ServiceDefaults.csproj" />
     <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" />
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" PrivateAssets="all" />

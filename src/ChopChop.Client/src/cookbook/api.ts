@@ -1,4 +1,5 @@
 import { getApiAccessToken } from '../auth'
+import { clientSetting } from '../runtimeConfig'
 import type { Folder, SavedRecipe } from './types'
 
 export class CookbookApiError extends Error {
@@ -10,7 +11,7 @@ export class CookbookApiError extends Error {
   }
 }
 
-const baseUrl = import.meta.env.VITE_COOKBOOK_API_URL ?? 'http://localhost:20860'
+const baseUrl = clientSetting('VITE_COOKBOOK_API_URL', import.meta.env.VITE_COOKBOOK_API_URL) ?? 'http://localhost:20860'
 
 type CookbookPermission = 'cookbook.read' | 'cookbook.write'
 

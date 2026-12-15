@@ -1,3 +1,4 @@
+import { clientSetting } from '../runtimeConfig'
 import type {
   Equipment,
   EquipmentFilters,
@@ -21,7 +22,7 @@ export class EquipmentApiError extends Error {
   }
 }
 
-const baseUrl = import.meta.env.VITE_EQUIPMENT_API_URL ?? 'http://localhost:5018'
+const baseUrl = clientSetting('VITE_EQUIPMENT_API_URL', import.meta.env.VITE_EQUIPMENT_API_URL) ?? 'http://localhost:5018'
 
 async function request<T>(
   accessToken: string,

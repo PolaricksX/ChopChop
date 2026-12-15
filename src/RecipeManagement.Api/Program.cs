@@ -10,6 +10,7 @@ using RecipeManagement.Domain.Enums;
 using RecipeManagement.Domain.Exceptions;
 
 var builder = WebApplication.CreateBuilder(args);
+builder.AddServiceDefaults();
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddRecipeManagementData(builder.Configuration);
@@ -58,6 +59,7 @@ builder.Services.ConfigureHttpJsonOptions(options => options.SerializerOptions.C
 builder.Services.AddProblemDetails();
 
 var app = builder.Build();
+app.MapDefaultEndpoints(mapHealthCheck: false);
 app.UseExceptionHandler(errorApp => errorApp.Run(async context =>
 {
     var exception = context.Features.Get<Microsoft.AspNetCore.Diagnostics.IExceptionHandlerFeature>()?.Error;

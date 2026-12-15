@@ -1,3 +1,5 @@
+import { clientSetting } from './runtimeConfig'
+
 export type RecipeIngredient = {
   name: string
   quantity: number
@@ -91,8 +93,8 @@ async function request<T>(
   return response.json() as Promise<T>
 }
 
-const aiApi = import.meta.env.VITE_AI_RECIPE_API_URL ?? 'http://localhost:5081'
-const reviewApi = import.meta.env.VITE_INTERACTIVE_REVIEW_API_URL ?? 'http://localhost:5082'
+const aiApi = clientSetting('VITE_AI_RECIPE_API_URL', import.meta.env.VITE_AI_RECIPE_API_URL) ?? 'http://localhost:5081'
+const reviewApi = clientSetting('VITE_INTERACTIVE_REVIEW_API_URL', import.meta.env.VITE_INTERACTIVE_REVIEW_API_URL) ?? 'http://localhost:5082'
 
 export function createGeneration(
   accessToken: string,

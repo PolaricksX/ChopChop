@@ -1,12 +1,13 @@
 import type { DraftRecipe, Page, PublishedRecipe, RecipeContent, RecipeSummary } from './types'
 import { getApiAccessToken } from '../auth'
+import { clientSetting } from '../runtimeConfig'
 
 export class RecipeApiError extends Error {
   readonly status: number
   constructor(message: string, status: number) { super(message); this.name = 'RecipeApiError'; this.status = status }
 }
 
-const baseUrl = import.meta.env.VITE_RECIPE_MANAGEMENT_API_URL ?? 'http://localhost:5083'
+const baseUrl = clientSetting('VITE_RECIPE_MANAGEMENT_API_URL', import.meta.env.VITE_RECIPE_MANAGEMENT_API_URL) ?? 'http://localhost:5083'
 
 type RecipePermission = 'recipes.read' | 'recipes.write' | 'recipes.publish'
 

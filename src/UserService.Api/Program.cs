@@ -11,6 +11,7 @@ using UserService.Data;
 using UserService.Data.Context;
 
 var builder = WebApplication.CreateBuilder(args);
+builder.AddServiceDefaults();
 
 builder.Host.UseSerilog((context, services, configuration) => configuration
     .ReadFrom.Configuration(context.Configuration)
@@ -101,6 +102,7 @@ builder.Services.AddOpenApi();
 builder.Services.AddHealthChecks().AddDbContextCheck<UserServiceDbContext>("database");
 
 var app = builder.Build();
+app.MapDefaultEndpoints(mapHealthCheck: false);
 
 app.UseMiddleware<CorrelationIdMiddleware>();
 app.UseSerilogRequestLogging(options =>

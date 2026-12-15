@@ -1,4 +1,5 @@
 import type { PantryPermission } from '../auth'
+import { clientSetting } from '../runtimeConfig'
 
 export const pantryTypes = ['Meat', 'Grains', 'Fruits', 'Vegetables', 'Spices'] as const
 export const pantryUnits = [
@@ -52,7 +53,7 @@ export interface PantryItemRequest {
 
 export type GetPantryAccessToken = (permission: PantryPermission) => Promise<string>
 
-const baseUrl = import.meta.env.VITE_PANTRY_API_URL ?? 'http://localhost:5131'
+const baseUrl = clientSetting('VITE_PANTRY_API_URL', import.meta.env.VITE_PANTRY_API_URL) ?? 'http://localhost:5131'
 
 async function request<T>(
   getAccessToken: GetPantryAccessToken,
